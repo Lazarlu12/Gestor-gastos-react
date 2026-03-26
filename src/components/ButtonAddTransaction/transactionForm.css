@@ -1,0 +1,210 @@
+/* --- Estilos compartidos y contenedor --- */
+.add-transaction-wrapper {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  max-width: 90%;
+  width: 100%;
+  margin: 70px auto 0;
+  color: #333;
+}
+
+/* --- Botón Añadir (Estado inicial) --- */
+.btn-add-dashed {
+  width: 100%;
+  background-color: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  color: #64748b;
+}
+
+.btn-add-dashed:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.plus-icon {
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.plus-text {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* --- Tarjeta del Formulario --- */
+.form-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.form-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+/* --- Pestañas Gasto / Ingreso --- */
+.type-tabs {
+  display: flex;
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  background-color: #ffffff;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn.active {
+  background-color: #0056b3; /* El azul oscuro de tu imagen */
+  color: #ffffff;
+}
+
+/* --- Inputs del Formulario --- */
+.custom-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+/* Media query para pantallas pequeñas */
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 
+      "monto categoria"
+      "fecha fecha";
+  }
+
+  .form-row .form-group:nth-child(1) {
+    grid-area: monto;
+  }
+
+  .form-row .form-group:nth-child(2) {
+    grid-area: categoria;
+  }
+
+  .form-row .form-group:nth-child(3) {
+    grid-area: fecha;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #111827;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #0056b3;
+}
+
+.form-group input::placeholder {
+  color: #9ca3af;
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+/* --- Botones Inferiores --- */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.form-actions button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.btn-secondary:hover {
+  background-color: #f9fafb;
+}
+
+.btn-primary {
+  background-color: #0056b3;
+  border: 1px solid #0056b3;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
